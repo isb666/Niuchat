@@ -190,10 +190,6 @@ function handleMessage(data) {
                 const privateMessageEl = document.createElement('div');
                 privateMessageEl.className = data.nickname === nickname ? 'message my-message' : 'message other-message';
                 privateMessageEl.innerHTML = `
-                    <div class="message-header">
-                        <div class="message-nickname">${data.nickname}</div>
-                        <div class="message-time">${new Date().toLocaleTimeString()}</div>
-                    </div>
                     <div class="message-content">${data.content}</div>
                 `;
                 privateMessagesEl.appendChild(privateMessageEl);
