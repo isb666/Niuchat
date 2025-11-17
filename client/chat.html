@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Niuchat - 聊天</title>
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+    <div class="chat-container">
+        <!-- 聊天头部 -->
+        <header class="chat-header">
+            <div class="current-room" id="currentRoom">主聊天室</div>
+            <div class="user-info">
+                <!-- 主题切换按钮 (已隐藏) -->
+                <div class="theme-switcher" style="display: none;">
+                    <button class="theme-btn" id="themeBtn">🎨</button>
+                    <div class="theme-dropdown" id="themeDropdown">
+                        <div class="theme-option" data-theme="light-blue">浅蓝</div>
+                        <div class="theme-option" data-theme="light-green">浅绿</div>
+                        <div class="theme-option" data-theme="light-gray">浅灰</div>
+                    </div>
+                </div>
+                <button class="mute-btn" id="muteBtn">🔊</button>
+                <button class="logout-btn" id="logoutBtn">退出</button>
+            </div>
+        </header>
+        
+        <!-- 聊天室侧边栏 -->
+        <aside class="users-sidebar">
+            <!-- 收起/展开按钮 -->
+            <button class="toggle-sidebar-btn" id="toggleSidebarBtn">◀</button>
+            
+            <!-- 聊天室选项卡 -->
+            <div class="chat-rooms">
+                <h3>聊天室 <button class="add-room-btn" id="addRoomBtn">+</button></h3>
+                <div class="room-tabs">
+                    <div class="room-tab active" data-room="main">用户大厅</div>
+                    <div class="room-tab hidden" data-room="emotion">翻斗花园居委会</div>
+        <div class="room-tab hidden" data-room="tech">双叶幼稚园</div>
+                </div>
+            </div>
+            
+            <!-- 在线用户 -->
+            <div class="online-users">
+                <h3>在线用户 <span id="userCount">(0)</span></h3>
+                <ul class="users-list" id="usersList">
+                    <!-- 用户列表将通过JavaScript动态生成 -->
+                </ul>
+            </div>
+        </aside>
+        
+        <!-- 聊天主体 -->
+        <main class="chat-main">
+            <!-- 聊天室消息区域 -->
+            <section class="chat-messages" id="chatMessages">
+                <!-- 消息将通过JavaScript动态生成 -->
+            </section>
+            
+            <!-- 私聊窗口 -->
+            <section class="private-chat" id="privateChat" style="display: none;">
+                <!-- 私聊头部 -->
+                <div class="private-header">
+                    <div class="private-nickname" id="privateNickname">私聊对象</div>
+                    <button class="close-private-btn" id="closePrivateBtn">×</button>
+                </div>
+                <!-- 私聊消息区域 -->
+                <div class="private-messages" id="privateMessages">
+                    <!-- 私聊消息将通过JavaScript动态生成 -->
+                </div>
+            </section>
+        </main>
+        
+
+        
+        <!-- 聊天输入区域 -->
+        <footer class="chat-input-area">
+            <!-- 普通消息输入框 -->
+            <div class="input-container" id="chatInputContainer">
+                <!-- 表情选择按钮 -->
+                <button class="emoji-btn" id="emojiBtn">😊</button>
+                
+                <!-- 语音输入按钮 -->
+                <button class="voice-btn" id="voiceBtn">🎤</button>
+                
+                <!-- 表情选择器 -->
+                <div class="emoji-picker" id="emojiPicker">
+                    <!-- 常用表情 -->
+                    <span class="emoji-item">😊</span>
+                    <span class="emoji-item">😂</span>
+                    <span class="emoji-item">😍</span>
+                    <span class="emoji-item">😎</span>
+                    <span class="emoji-item">😢</span>
+                    <span class="emoji-item">😡</span>
+                    <span class="emoji-item">👍</span>
+                    <span class="emoji-item">👎</span>
+                    <span class="emoji-item">🎉</span>
+                    <span class="emoji-item">❤️</span>
+                    <span class="emoji-item">🔥</span>
+                    <span class="emoji-item">👏</span>
+                    <span class="emoji-item">🤔</span>
+                    <span class="emoji-item">🤣</span>
+                    <span class="emoji-item">😱</span>
+                    <span class="emoji-item">🤩</span>
+                </div>
+                
+                <!-- 消息输入框 -->
+                <input type="text" id="messageInput" placeholder="春暖花开，为你而来" autocomplete="off">
+                
+                <!-- 发送按钮 -->
+                <button class="send-btn" id="sendBtn">➤</button>
+            </div>
+            
+            <!-- 私聊消息输入框 -->
+            <div class="input-container" id="privateInputContainer" style="display: none;">
+                <!-- 表情选择按钮 -->
+                <button class="emoji-btn" id="privateEmojiBtn">😊</button>
+                
+                <!-- 语音输入按钮 -->
+                <button class="voice-btn" id="privateVoiceBtn">🎤</button>
+                
+                <!-- 表情选择器 -->
+                <div class="emoji-picker" id="privateEmojiPicker">
+                    <!-- 常用表情 -->
+                    <span class="emoji-item">😊</span>
+                    <span class="emoji-item">😂</span>
+                    <span class="emoji-item">😍</span>
+                    <span class="emoji-item">😎</span>
+                    <span class="emoji-item">😢</span>
+                    <span class="emoji-item">😡</span>
+                    <span class="emoji-item">👍</span>
+                    <span class="emoji-item">👎</span>
+                    <span class="emoji-item">🎉</span>
+                    <span class="emoji-item">❤️</span>
+                    <span class="emoji-item">🔥</span>
+                    <span class="emoji-item">👏</span>
+                    <span class="emoji-item">🤔</span>
+                    <span class="emoji-item">🤣</span>
+                    <span class="emoji-item">😱</span>
+                    <span class="emoji-item">🤩</span>
+                </div>
+                
+                <!-- 私聊消息输入框 -->
+                <input type="text" id="privateMessageInput" placeholder="发送私聊消息..." autocomplete="off">
+                
+                <!-- 私聊发送按钮 -->
+                <button class="send-btn" id="privateSendBtn">➤</button>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- 自定义弹窗 -->
+    <div class="custom-prompt" id="customPrompt" style="display: none;">
+        <div class="custom-prompt-overlay"></div>
+        <div class="custom-prompt-content">
+            <h4>输入聊天室名称</h4>
+            <input type="text" id="promptInput" placeholder="请输入聊天室名称" autocomplete="off">
+            <div class="custom-prompt-options">
+                    <p>选择要替换的聊天室：</p>
+                    <div class="option-buttons">
+                    <button class="option-btn" data-option="upper">上 (翻斗花园居委会)</button>
+                    <button class="option-btn" data-option="lower">下 (双叶幼稚园)</button>
+                </div>
+            </div>
+            <div class="custom-prompt-buttons">
+                    <button id="promptCancelBtn">取消</button>
+                    <button id="promptConfirmBtn">确认创建</button>
+                </div>
+        </div>
+    </div>
+    
+    <script src="static/js/chat.js?v=1.0"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Niuchat - 登录</title>
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+    <!-- 名言卡片 -->
+    <div class="quote-container">
+        <div class="quote-box">
+            <p id="quote-text">加载中...</p>
+            <p id="quote-author"></p>
+        </div>
+    </div>
+    
+    <div class="login-container">
+        <div class="login-box">
+            <h1>Niuchat</h1>
+            <p>局域网聊天应用</p>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="nickname">昵称</label>
+                    <input type="text" id="nickname" name="nickname" placeholder="请输入您的昵称" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="server">服务器</label>
+                    <select id="server" name="server">
+                        <option value="ws://localhost:8765">本地服务器</option>
+                        <!-- 可以在这里添加更多服务器选项 -->
+                    </select>
+                </div>
+                
+                <button type="submit" class="login-btn">登录</button>
+            </form>
+        </div>
+    </div>
+    
+    <script src="static/js/login.js"></script>
+</body>
+</html>
