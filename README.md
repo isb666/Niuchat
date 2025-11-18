@@ -87,7 +87,7 @@ python start_all.py
 ### 手动安装和启动（高级用户）
 
 #### 环境要求
-- Python 3.6+
+- Python 3.12
 
 #### 安装步骤
 
