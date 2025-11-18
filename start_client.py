@@ -1,5 +1,5 @@
 import sys
-from PyQt5.QtWidgets import QApplication, QMainWindow, QVBoxLayout, QWidget
+from PyQt5.QtWidgets import QApplication, QMainWindow, QVBoxLayout, QWidget, QMenuBar, QMenu, QAction
 from PyQt5.QtWebEngineWidgets import QWebEngineView
 from PyQt5.QtCore import QUrl
 import subprocess
@@ -30,8 +30,40 @@ class BrowserWindow(QMainWindow):
         # 将WebEngineView添加到布局
         layout.addWidget(self.web_view)
         
+        # 创建菜单栏
+        self.create_menu_bar()
+        
         # 窗口居中显示
         self.center()
+    
+    def create_menu_bar(self):
+        # 创建菜单栏
+        menu_bar = self.menuBar()
+        
+        # 创建"操作"菜单
+        action_menu = menu_bar.addMenu('操作')
+        
+        # 创建"在浏览器中打开"动作
+        open_in_browser_action = QAction('在浏览器中打开', self)
+        open_in_browser_action.triggered.connect(self.open_in_browser)
+        
+        # 将动作添加到菜单
+        action_menu.addAction(open_in_browser_action)
+    
+    def open_in_browser(self):
+        # 获取URL
+        url = 'http://localhost:8000/index.html'
+        
+        # 在系统默认浏览器中打开URL
+        if sys.platform.startswith('win'):
+            # Windows系统
+            os.startfile(url)
+        elif sys.platform.startswith('darwin'):
+            # macOS系统
+            subprocess.Popen(['open', url])
+        else:
+            # Linux系统
+            subprocess.Popen(['xdg-open', url])
     
     def center(self):
         # 获取屏幕的几何信息

@@ -6,27 +6,34 @@ Niuchat是一个基于WebSocket的局域网聊天应用，支持多聊天室、�
 
 ```
 Niuchat/
-├── client/                 # 前端代码
-│   ├── chat.html          # 聊天主页面
-│   ├── index.html         # 登录页面
-│   └── static/            # 静态资源
-│       ├── css/           # 样式文件
-│       ├── images/        # 图片资源
-│       ├── js/            # JavaScript文件
-│       ├── audio/         # 音频资源
-│       └── video/         # 视频资源
-├── server/                # 后端代码
-│   └── server.py          # WebSocket服务器
-├── build/                 # PyInstaller构建输出目录
-├── dist/                  # 打包后的可执行文件目录
-│   └── start_all.exe      # 一键启动应用的可执行文件
-├── start_all.py           # 一键启动服务和客户端的脚本
-├── start_client.py        # 启动客户端的脚本
-├── start_server.bat       # 服务器启动批处理脚本
-├── start_service.bat      # 服务启动批处理脚本
-├── start_service.py       # 服务启动Python脚本
-├── venv/                  # Python虚拟环境
-└── README.md              # 项目说明文档
+├── .idea/                 # IDE配置目录
+├── client/                # 前端代码
+│   ├── chat.html         # 聊天主页面
+│   ├── index.html        # 登录页面
+│   └── static/           # 静态资源
+│       ├── css/          # 样式文件
+│       ├── images/       # 图片资源
+│       ├── js/           # JavaScript文件
+│       ├── audio/        # 音频资源
+│       └── video/        # 视频资源
+├── server/               # 后端代码
+│   └── server.py         # WebSocket服务器
+├── build/                # PyInstaller构建输出目录
+│   └── start_all_only_client/  # 仅客户端构建输出
+├── dist/                 # 打包后的可执行文件目录
+│   ├── start_all.exe               # 一键启动应用的可执行文件
+│   └── start_all_only_client.exe   # 仅启动客户端的可执行文件
+├── start_all.py          # 一键启动服务和客户端的脚本
+├── start_all_only_client.py  # 仅启动客户端的脚本
+├── start_all_only_client.spec  # 仅客户端PyInstaller配置文件
+├── start_client.py       # 启动客户端的脚本
+├── start_server.bat      # 服务器启动批处理脚本
+├── start_service.bat     # 服务启动批处理脚本
+├── start_service.py      # 服务启动Python脚本
+├── test_api.py           # API测试文件
+├── test_cors.py          # CORS测试文件
+├── venv/                 # Python虚拟环境
+└── README.md             # 项目说明文档
 ```
 
 ## 功能特性
@@ -58,10 +65,14 @@ Niuchat/
 
 #### 方法1：使用一键启动可执行文件（Windows）
 
+**启动完整应用（服务器+客户端）**
 直接双击运行 `dist/start_all.exe` 文件，系统将自动：
 1. 启动WebSocket服务器
 2. 启动HTTP服务器
 3. 打开聊天客户端
+
+**仅启动客户端**
+直接双击运行 `dist/start_all_only_client.exe` 文件，系统将只打开聊天客户端（需要手动确保服务器已启动）
 
 #### 方法2：使用Python脚本一键启动
 
@@ -281,6 +292,13 @@ A: 请检查网络连接，确保WebSocket连接正常。
 - 人数限制：修改房间人数限制逻辑
 
 ## 更新日志
+
+- v1.2.0
+  - 添加仅启动客户端的脚本（start_all_only_client.py）
+  - 提供仅客户端的可执行文件（start_all_only_client.exe）
+  - 添加API测试文件（test_api.py）
+  - 添加CORS测试文件（test_cors.py）
+  - 更新项目结构文档
 
 - v1.1.0
   - 添加一键启动脚本（start_all.py）
